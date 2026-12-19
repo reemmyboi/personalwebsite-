@@ -336,6 +336,39 @@ html.scene-on nav button{
     }
 }
 
+.fruit.firefly{
+    --r:calc(17px * var(--s));
+}
+
+.fruit.firefly .orb{
+    top:calc(var(--r) * -1);
+    animation:fireflyPulse 1.4s ease-in-out infinite;
+}
+
+.fruit.firefly .fruit-label{
+    top:calc(var(--r) * 1.25);
+}
+
+.fruit.firefly.caught .orb{
+    animation:fireflyCaught .35s ease-out, fireflyPulse 1.4s ease-in-out .35s infinite;
+}
+
+@keyframes fireflyPulse{
+    50%{ filter:brightness(1.35); transform:scale(1.08); }
+}
+
+@keyframes fireflyCaught{
+    0%{ transform:scale(1.6); filter:brightness(2); }
+}
+
+.fruit.firefly.fall .orb{
+    animation:fireflyAway 1s ease-in forwards;
+}
+
+@keyframes fireflyAway{
+    to{ transform:translate(40vw, -90vh) scale(.3); opacity:0; }
+}
+
 .fruit.fall .orb{
     animation:fruitFall 1s cubic-bezier(.5,0,.9,.5) forwards;
 }
@@ -376,6 +409,8 @@ html.scene-on nav button{
 @media (prefers-reduced-motion: reduce){
     .orb{ animation:none; }
     .fruit.fall .orb{ animation-duration:.01s; }
+    .fruit.firefly .orb, .fruit.firefly.caught .orb{ animation:none; }
+    .fruit.firefly.fall .orb{ animation:fireflyAway .01s forwards; }
 }
 
 #about.page{
