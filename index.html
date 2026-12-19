@@ -104,156 +104,145 @@ if(location.pathname.endsWith('/index.html')){
 </section>
 
 <section id="about" class="page">
-    <div class="card">
-        <span class="kicker">// about me</span>
-        <h1>About Me</h1>
-
-        <div class="about-content">
-            <h2>Hey I'm Reemmy!</h2>
-
-            <p>
-                I enjoy playing games, building computers, and flying drones as well as gardening among other things. Im commited to the US Army and begin my term on August 31st 2026.
-            </p>
-
-            <p>
-                One of my hobbies is putting together computers, I've built a couple for myself and other so far. Heres some of the ones I made. <weak>I can put together builds for you if you hit me up</weak>
-            </p>
-
-            <div class="carousel" role="region" aria-label="PC build photos" data-interval="4000">
-                <div class="carousel-track">
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/pc-build-1.jpg" class="carousel-img" alt="Full view of a PC build with green RGB lighting and a PNY GeForce RTX graphics card">
-                        </div>
-                        <span class="carousel-caption">This is my lastest build!</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/pc-build-2.jpg" class="carousel-img" alt="Full view of a PC build with purple RGB lighting, angled to show the GeForce RTX graphics card">
-                        </div>
-                        <span class="carousel-caption">Its got a 5070ti and a 9800x3d inside</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/pc-build-3.jpg" class="carousel-img" alt="PC build with a glass side panel and red RGB fans, with a Freddy Fazbear plush sitting next to it">
-                        </div>
-                        <span class="carousel-caption">It lowk looks like a fishtank but we ballin</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/pc-build-4.jpg" class="carousel-img" alt="Close-up of a PC build's interior with blue RGB lighting, showing the motherboard and graphics card">
-                        </div>
-                        <span class="carousel-caption">I wish the rgb was uniform but thats fine</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/pc-build-5-oldpc.jpg" class="carousel-img" alt="An older PC setup with a red RGB theme, red backlit keyboard and mouse, and an ultrawide monitor">
-                        </div>
-                        <span class="carousel-caption">This is my old pc and setup, its got a 1660 inside and its a oldie but goodie!</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/pc-build-6-friendpc.jpg" class="carousel-img" alt="A friend's PC build with purple hexagon RGB panels, surrounded by plush toys">
-                        </div>
-                        <span class="carousel-caption">Pc I built for a friend and its sexy af</span>
-                    </div>
-                </div>
-                <div class="carousel-arrow-zone">
-                    <button type="button" class="carousel-arrow carousel-prev" onclick="carouselNav(this.closest('.carousel'), -1)" aria-label="Previous PC build photo">‹</button>
-                    <button type="button" class="carousel-arrow carousel-next" onclick="carouselNav(this.closest('.carousel'), 1)" aria-label="Next PC build photo">›</button>
-                </div>
+    <div class="about">
+        <header class="card about-hero reveal">
+            <div class="about-avatar" aria-hidden="true"><span>R</span></div>
+            <div class="about-intro">
+                <span class="kicker">// about me</span>
+                <h1>Hey, I'm Reemmy</h1>
+                <p class="about-tagline">
+                    I play games, build computers, fly drones and do some gardening on the side.
+                    I'm also serving in the US Army. My term started on August 31, 2026.
+                </p>
+                <ul class="about-chips" aria-label="Things I'm into">
+                    <li>🎖️ US Army</li>
+                    <li>🖥️ PC builder</li>
+                    <li>🚁 Drone pilot</li>
+                    <li>🎮 Gamer</li>
+                    <li>🌱 Gardener</li>
+                </ul>
             </div>
+        </header>
 
-            <p>
-                I'm also a amatuer drone flyer and photographer, I find it pretty fun to mess with people using my drones haha. Heres some pictures Ive taken:
-            </p>
-
-            <div class="carousel" role="region" aria-label="Drone photography photos" data-interval="4000">
-                <div class="carousel-track">
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20241230_142936_72_1735587002660_photo.jpg" class="carousel-img" alt="Aerial view of the coastline leading toward a distant lighthouse community">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Dafuskie Island on December 30, 2024</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20241230_143250_86_1735601133256_photo.jpg" class="carousel-img" alt="Bird's nest built in a bleached driftwood tree on the beach">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Dafuskie Island on December 30, 2024</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20260105_150450_202_1767643515061_photo.jpg" class="carousel-img" alt="Aerial view of a sandy tidal creek winding through the beach at low tide">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Hunting Island on January 5, 2026</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20260105_150544_204_1767643552856_photo.jpg" class="carousel-img" alt="Aerial view of a sandy spit curving into the open water">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Hunting Island on January 5, 2026</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20260105_152956_219_1767645016237_photo.jpg" class="carousel-img" alt="Aerial view of the beach and treeline along the coast">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Hunting Island on January 5, 2026</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20260105_160812_251_1767647310566_photo.jpg" class="carousel-img" alt="Aerial view of a driftwood-covered beach">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Hunting Island on January 5, 2026</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20260105_161012_257_1767647479313_photo.jpg" class="carousel-img" alt="Close aerial shot of a bird's nest in a driftwood tree">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Hunting Island on January 5, 2026</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20260105_161102_258_1767647470545_photo.jpg" class="carousel-img" alt="Aerial view of a lighthouse overlooking the beach">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Hunting Island on January 5, 2026</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20260105_161306_265_1767648336329_photo.jpg" class="carousel-img" alt="Aerial view of driftwood and tidal pools along the beach">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Hunting Island on January 5, 2026</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20260105_162608_276_1767648386593_photo.jpg" class="carousel-img" alt="Aerial view of a tidal creek flowing into the beach">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Hunting Island on January 5, 2026</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20260105_162730_283_1767648885341_photo.jpg" class="carousel-img" alt="Aerial view of a pier over the water next to a sandbar">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Hunting Island on January 5, 2026</span>
-                    </div>
-                    <div class="carousel-slide">
-                        <div class="carousel-media">
-                            <img src="photos/dji_fly_20260105_162804_287_1767649226335_photo.jpg" class="carousel-img" alt="Aerial view of a marsh and sand spit meeting the ocean">
-                        </div>
-                        <span class="carousel-caption">Taken on a DJI drone @ Hunting Island on January 5, 2026</span>
-                    </div>
+        <div class="about-grid">
+            <article class="card hobby-tile hobby-wide reveal">
+                <div class="hobby-head">
+                    <span class="hobby-icon" aria-hidden="true">🖥️</span>
+                    <h2>PC builds</h2>
+                    <span class="hobby-count">6 photos</span>
                 </div>
-                <div class="carousel-arrow-zone">
-                    <button type="button" class="carousel-arrow carousel-prev" onclick="carouselNav(this.closest('.carousel'), -1)" aria-label="Previous drone photo">‹</button>
-                    <button type="button" class="carousel-arrow carousel-next" onclick="carouselNav(this.closest('.carousel'), 1)" aria-label="Next drone photo">›</button>
+                <p>
+                    I've built a few computers for myself and for friends. My latest one has a
+                    5070 Ti and a 9800X3D inside.
+                </p>
+                <div class="gallery gallery-3">
+                    <button type="button" class="gallery-item" data-full="photos/pc-build-1.jpg" data-caption="My latest build!">
+                        <img src="photos/thumbs/pc-build-1.jpg" loading="lazy" alt="Full view of a PC build with green RGB lighting and a PNY GeForce RTX graphics card">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/pc-build-2.jpg" data-caption="It's got a 5070 Ti and a 9800X3D inside">
+                        <img src="photos/thumbs/pc-build-2.jpg" loading="lazy" alt="Full view of a PC build with purple RGB lighting, angled to show the GeForce RTX graphics card">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/pc-build-3.jpg" data-caption="Lowkey looks like a fish tank but we ballin'">
+                        <img src="photos/thumbs/pc-build-3.jpg" loading="lazy" alt="PC build with a glass side panel and red RGB fans, with a Freddy Fazbear plush sitting next to it">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/pc-build-4.jpg" data-caption="I wish the RGB was uniform but that's fine">
+                        <img src="photos/thumbs/pc-build-4.jpg" loading="lazy" alt="Close-up of a PC build's interior with blue RGB lighting, showing the motherboard and graphics card">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/pc-build-5-oldpc.jpg" data-caption="My old PC and setup. It's got a 1660 inside, an oldie but goodie!">
+                        <img src="photos/thumbs/pc-build-5-oldpc.jpg" loading="lazy" alt="An older PC setup with a red RGB theme, red backlit keyboard and mouse, and an ultrawide monitor">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/pc-build-6-friendpc.jpg" data-caption="A PC I built for a friend, and it's sexy af">
+                        <img src="photos/thumbs/pc-build-6-friendpc.jpg" loading="lazy" alt="A friend's PC build with purple hexagon RGB panels, surrounded by plush toys">
+                    </button>
                 </div>
-            </div>
+                <a class="hobby-cta" href="https://discord.gg/GuwnDvrFDR" target="_blank" rel="noopener noreferrer">
+                    Want a build? Hit me up on Discord <span aria-hidden="true">→</span>
+                </a>
+            </article>
 
-            <p>
-                Appreciate you taking the time to check this out -Reem
-            </p>
+            <article class="card hobby-tile hobby-wide reveal">
+                <div class="hobby-head">
+                    <span class="hobby-icon" aria-hidden="true">🚁</span>
+                    <h2>Drone shots</h2>
+                    <span class="hobby-count">12 photos</span>
+                </div>
+                <p>
+                    I'm an amateur drone pilot and photographer (and I find it pretty fun to mess with
+                    people using my drones haha). These are from Daufuskie Island and Hunting Island,
+                    shot on my DJI.
+                </p>
+                <div class="gallery gallery-4">
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20241230_142936_72_1735587002660_photo.jpg" data-caption="Aerial view of the coastline leading toward a distant lighthouse community · Daufuskie Island · Dec 30, 2024">
+                        <img src="photos/thumbs/dji_fly_20241230_142936_72_1735587002660_photo.jpg" loading="lazy" alt="Aerial view of the coastline leading toward a distant lighthouse community">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20241230_143250_86_1735601133256_photo.jpg" data-caption="Bird's nest built in a bleached driftwood tree on the beach · Daufuskie Island · Dec 30, 2024">
+                        <img src="photos/thumbs/dji_fly_20241230_143250_86_1735601133256_photo.jpg" loading="lazy" alt="Bird's nest built in a bleached driftwood tree on the beach">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20260105_150450_202_1767643515061_photo.jpg" data-caption="Aerial view of a sandy tidal creek winding through the beach at low tide · Hunting Island · Jan 5, 2026">
+                        <img src="photos/thumbs/dji_fly_20260105_150450_202_1767643515061_photo.jpg" loading="lazy" alt="Aerial view of a sandy tidal creek winding through the beach at low tide">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20260105_150544_204_1767643552856_photo.jpg" data-caption="Aerial view of a sandy spit curving into the open water · Hunting Island · Jan 5, 2026">
+                        <img src="photos/thumbs/dji_fly_20260105_150544_204_1767643552856_photo.jpg" loading="lazy" alt="Aerial view of a sandy spit curving into the open water">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20260105_152956_219_1767645016237_photo.jpg" data-caption="Aerial view of the beach and treeline along the coast · Hunting Island · Jan 5, 2026">
+                        <img src="photos/thumbs/dji_fly_20260105_152956_219_1767645016237_photo.jpg" loading="lazy" alt="Aerial view of the beach and treeline along the coast">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20260105_160812_251_1767647310566_photo.jpg" data-caption="Aerial view of a driftwood-covered beach · Hunting Island · Jan 5, 2026">
+                        <img src="photos/thumbs/dji_fly_20260105_160812_251_1767647310566_photo.jpg" loading="lazy" alt="Aerial view of a driftwood-covered beach">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20260105_161012_257_1767647479313_photo.jpg" data-caption="Close aerial shot of a bird's nest in a driftwood tree · Hunting Island · Jan 5, 2026">
+                        <img src="photos/thumbs/dji_fly_20260105_161012_257_1767647479313_photo.jpg" loading="lazy" alt="Close aerial shot of a bird's nest in a driftwood tree">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20260105_161102_258_1767647470545_photo.jpg" data-caption="Aerial view of a lighthouse overlooking the beach · Hunting Island · Jan 5, 2026">
+                        <img src="photos/thumbs/dji_fly_20260105_161102_258_1767647470545_photo.jpg" loading="lazy" alt="Aerial view of a lighthouse overlooking the beach">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20260105_161306_265_1767648336329_photo.jpg" data-caption="Aerial view of driftwood and tidal pools along the beach · Hunting Island · Jan 5, 2026">
+                        <img src="photos/thumbs/dji_fly_20260105_161306_265_1767648336329_photo.jpg" loading="lazy" alt="Aerial view of driftwood and tidal pools along the beach">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20260105_162608_276_1767648386593_photo.jpg" data-caption="Aerial view of a tidal creek flowing into the beach · Hunting Island · Jan 5, 2026">
+                        <img src="photos/thumbs/dji_fly_20260105_162608_276_1767648386593_photo.jpg" loading="lazy" alt="Aerial view of a tidal creek flowing into the beach">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20260105_162730_283_1767648885341_photo.jpg" data-caption="Aerial view of a pier over the water next to a sandbar · Hunting Island · Jan 5, 2026">
+                        <img src="photos/thumbs/dji_fly_20260105_162730_283_1767648885341_photo.jpg" loading="lazy" alt="Aerial view of a pier over the water next to a sandbar">
+                    </button>
+                    <button type="button" class="gallery-item" data-full="photos/dji_fly_20260105_162804_287_1767649226335_photo.jpg" data-caption="Aerial view of a marsh and sand spit meeting the ocean · Hunting Island · Jan 5, 2026">
+                        <img src="photos/thumbs/dji_fly_20260105_162804_287_1767649226335_photo.jpg" loading="lazy" alt="Aerial view of a marsh and sand spit meeting the ocean">
+                    </button>
+                </div>
+            </article>
+
+            <article class="card hobby-tile reveal">
+                <div class="hobby-head">
+                    <span class="hobby-icon" aria-hidden="true">🎮</span>
+                    <h2>Games</h2>
+                </div>
+                <p>When I'm not building PCs I'm playing on them. Sometimes I stream too.</p>
+                <a class="hobby-cta" href="https://www.twitch.tv/reemmy_" target="_blank" rel="noopener noreferrer">
+                    Catch me on Twitch <span aria-hidden="true">→</span>
+                </a>
+            </article>
+
+            <article class="card hobby-tile reveal">
+                <div class="hobby-head">
+                    <span class="hobby-icon" aria-hidden="true">🌱</span>
+                    <h2>Gardening</h2>
+                </div>
+                <p>I like growing things too. Garden pics coming soon.</p>
+            </article>
         </div>
+
+        <p class="about-signoff reveal">Appreciate you taking the time to check this out. — Reem</p>
     </div>
+
+    <dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+        <figure class="lightbox-figure">
+            <img class="lightbox-img" alt="">
+            <figcaption class="lightbox-caption"></figcaption>
+        </figure>
+        <button type="button" class="lightbox-btn lightbox-close" aria-label="Close photo">✕</button>
+        <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo">‹</button>
+        <button type="button" class="lightbox-btn lightbox-next" aria-label="Next photo">›</button>
+    </dialog>
 </section>
 
 <section id="blogs" class="page">
@@ -348,51 +337,56 @@ oninput="searchBlogs()"
     </div>
 </section>
 <script>
-function carouselGoTo(carousel, index){
-    const track = carousel.querySelector('.carousel-track');
-    const slideCount = carousel.querySelectorAll('.carousel-slide').length;
-    const newIndex = ((index % slideCount) + slideCount) % slideCount;
+(function(){
+    const lightbox = document.getElementById('lightbox');
+    const img = lightbox.querySelector('.lightbox-img');
+    const caption = lightbox.querySelector('.lightbox-caption');
+    let items = [];
+    let index = 0;
 
-    track.style.transform = `translateX(-${newIndex * 100}%)`;
-    carousel.dataset.index = newIndex;
-}
-
-function carouselStartAuto(carousel){
-    clearInterval(carousel._autoTimer);
-    const interval = parseInt(carousel.dataset.interval, 10) || 4000;
-
-    carousel._autoTimer = setInterval(() => {
-        const current = parseInt(carousel.dataset.index, 10) || 0;
-        carouselGoTo(carousel, current + 1);
-    }, interval);
-}
-
-function carouselNav(carousel, direction){
-    const current = parseInt(carousel.dataset.index, 10) || 0;
-    carouselGoTo(carousel, current + direction);
-
-    clearInterval(carousel._autoTimer);
-    clearTimeout(carousel._resumeTimer);
-    carousel._resumeTimer = setTimeout(() => carouselStartAuto(carousel), 10000);
-}
-
-function shuffleSlides(carousel){
-    const track = carousel.querySelector('.carousel-track');
-    const slides = Array.from(track.children);
-
-    for(let i = slides.length - 1; i > 0; i--){
-        const j = Math.floor(Math.random() * (i + 1));
-        [slides[i], slides[j]] = [slides[j], slides[i]];
+    function show(i){
+        index = (i + items.length) % items.length;
+        const item = items[index];
+        img.src = item.dataset.full;
+        img.alt = item.querySelector('img').alt;
+        caption.textContent = item.dataset.caption;
     }
 
-    slides.forEach(slide => track.appendChild(slide));
-}
+    document.querySelectorAll('.gallery').forEach(gallery => {
+        const galleryItems = Array.from(gallery.querySelectorAll('.gallery-item'));
+        galleryItems.forEach((item, i) => {
+            item.addEventListener('click', () => {
+                items = galleryItems;
+                show(i);
+                lightbox.showModal();
+            });
+        });
+    });
 
-document.querySelectorAll('.carousel').forEach(carousel => {
-    shuffleSlides(carousel);
-    carousel.dataset.index = 0;
-    carouselStartAuto(carousel);
-});
+    lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+    lightbox.querySelector('.lightbox-prev').addEventListener('click', () => show(index - 1));
+    lightbox.querySelector('.lightbox-next').addEventListener('click', () => show(index + 1));
+    lightbox.addEventListener('click', e => { if(e.target === lightbox) lightbox.close(); });
+    lightbox.addEventListener('keydown', e => {
+        if(e.key === 'ArrowLeft') show(index - 1);
+        if(e.key === 'ArrowRight') show(index + 1);
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    if(!('IntersectionObserver' in window)){
+        reveals.forEach(el => el.classList.add('is-visible'));
+        return;
+    }
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if(entry.isIntersecting){
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: .12 });
+    reveals.forEach(el => observer.observe(el));
+})();
 </script>
 
 <script>
