@@ -157,7 +157,37 @@ const fr = rng(77), flies = Array.from({length: small() ? 8 : 14}, () =>
   ({x:fr(), y:.45+fr()*.5, a:.1+fr()*.25, b:.13+fr()*.3, p:fr()*99, s:.6+fr()*.7, k:.5+fr()}));
 
 /* ---------- fruit ---------- */
-const fruits = fruitEls.map((el, i) => ({el, spot:null, len:0, ph:i*1.7}));
+const fruits = fruitEls.filter(el => !el.classList.contains('firefly')).map((el, i) => ({el, spot:null, len:0, ph:i*1.7}));
+
+/* The TikTok link is a firefly that wanders the sky and zips away when you go for it. */
+const bugEl = root.querySelector('.fruit.firefly');
+const bug = {x:0, y:0, vx:0, vy:0, tx:0, ty:0, next:0, zip:0, trail:[], prev:0};
+const bugSpr = document.createElement('canvas'); bugSpr.width = bugSpr.height = 64;
+{ const g = bugSpr.getContext('2d'), rg = g.createRadialGradient(32,32,0,32,32,32);
+  rg.addColorStop(0,'rgba(200,255,252,.9)'); rg.addColorStop(.25,'rgba(37,244,238,.45)'); rg.addColorStop(1,'rgba(37,244,238,0)');
+  g.fillStyle = rg; g.fillRect(0,0,64,64); }
+function bugBox(){ return [W*.1, H*(W < H ? .3 : .26), W*.9, H*.82]; }
+function bugTarget(far){
+  const [x0, y0, x1, y1] = bugBox();
+  for(let i = 0; i < 12; i++){
+    const x = x0 + Math.random()*(x1-x0), y = y0 + Math.random()*(y1-y0);
+    const d = Math.hypot(x-bug.x, y-bug.y);
+    if(far ? d > Math.min(W, H)*.4 : d < Math.min(W, H)*.3){ bug.tx = x; bug.ty = y; return; }
+  }
+  bug.tx = x0 + Math.random()*(x1-x0); bug.ty = y0 + Math.random()*(y1-y0);
+}
+function moveBug(t){
+  if(!bugEl) return;
+  const dt = Math.min(.05, Math.max(0, t - bug.prev)); bug.prev = t;
+  if(t > bug.next){ bugTarget(false); bug.next = t + 1.2 + Math.random()*2; }
+  const zipping = t < bug.zip, k = zipping ? 26 : 2.2, damp = zipping ? 7 : 2;
+  bug.vx += ((bug.tx-bug.x)*k - bug.vx*damp)*dt + Math.sin(t*5.3)*40*dt;
+  bug.vy += ((bug.ty-bug.y)*k - bug.vy*damp)*dt + Math.cos(t*4.1)*40*dt;
+  bug.x += bug.vx*dt; bug.y += bug.vy*dt;
+  bug.trail.push([bug.x, bug.y]);
+  if(bug.trail.length > 14) bug.trail.shift();
+  bugEl.style.transform = `translate3d(${bug.x.toFixed(1)}px,${bug.y.toFixed(1)}px,0)`;
+}
 
 function pickSpots(){
   const top = H*(W < H ? .36 : .26), bottom = H*.84;
@@ -201,6 +231,12 @@ function layout(){
   ptr.x = ptr.tx = ptr.y = ptr.ty = 0;
   draw(lastT, true);
   pickSpots();
+  if(bugEl){
+    const [x0, y0, x1, y1] = bugBox();
+    if(!bug.x || bug.x > W || bug.y > H){ bug.x = x0 + (x1-x0)*.55; bug.y = y0 + (y1-y0)*.35; }
+    bug.tx = bug.x; bug.ty = bug.y; bug.trail = []; bug.prev = lastT; bug.next = lastT + 1;
+    moveBug(lastT);
+  }
   draw(lastT);
 }
 
@@ -241,6 +277,14 @@ function draw(t, treesOnly){
   ctx.stroke();
 
   ctx.globalCompositeOperation = 'lighter';
+  if(bugEl && bugEl.style.display !== 'none' && !bugEl.classList.contains('fall')){
+    if(!reduce) moveBug(t);
+    bug.trail.forEach(([x, y], i) => {
+      const s = 10 + i*1.4;
+      ctx.globalAlpha = (i+1)/bug.trail.length*.5;
+      ctx.drawImage(bugSpr, x-s/2, y-s/2, s, s);
+    });
+  }
   for(const f of flies){
     const x = (f.x + Math.sin(t*f.a+f.p)*.05 + Math.sin(t*f.b*1.7+f.p*2)*.025)*W + px*20;
     const y = (f.y + Math.sin(t*f.b+f.p*3)*.04 + Math.cos(t*f.a*1.3+f.p)*.02)*H + py*10;
@@ -283,6 +327,12 @@ window.moonScene = {
     document.documentElement.classList.remove('scene-on');
   },
   relocate(el){
+    if(el === bugEl){
+      bugTarget(true);
+      bug.zip = lastT + .7; bug.next = lastT + 2;
+      if(reduce){ bug.x = bug.tx; bug.y = bug.ty; draw(lastT); }
+      return;
+    }
     const f = fruits.find(f => f.el === el);
     if(!f || !free.length) return;
     const i = Math.floor(Math.random()*free.length);
